@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Для мамы — Мария</title>
+<style>
+  :root{
+    --bg:#FBF7F2;
+    --bg-2:#F3E6D8;
+    --accent:#C97B5A;
+    --accent-dark:#A85F42;
+    --text:#3E2F28;
+    --muted:#7A665B;
+    --card:#FFFFFF;
+    --line:#E8D9C8;
+    --shadow:0 10px 30px rgba(62,47,40,.08);
+    --radius:20px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    line-height:1.2;
+  }
+
+  .container{
+    width:min(1100px,92%);
+    margin-inline:auto;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    padding:6rem 0 4rem;
+    background:
+      radial-gradient(circle at 20% 20%, #F7E9DA 0%, transparent 45%),
+      radial-gradient(circle at 80% 30%, #F0DCC8 0%, transparent 50%),
+      linear-gradient(180deg,#FBF7F2 0%,#F6ECE1 100%);
+    overflow:hidden;
+  }
+
+  .hero__deco{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:.55;
+    pointer-events:none;
+    animation:float 9s ease-in-out infinite;
+  }
+  .hero__deco--1{width:220px;height:220px;background:#EACBB1;top:8%;left:-60px;}
+  .hero__deco--2{width:160px;height:160px;background:#DFB99B;bottom:10%;right:-40px;animation-delay:-3s;}
+  .hero__deco--3{width:90px;height:90px;background:#F2D9C2;top:20%;right:12%;animation-delay:-6s;}
+
+  @keyframes float{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-22px) scale(1.04);}
+  }
+
+  .hero__inner{position:relative;z-index:1;}
+
+  .hero__eyebrow{
+    display:inline-block;
+    font-size:.85rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:#fff;
+    border:1px solid var(--line);
+    padding:.5rem 1.1rem;
+    border-radius:999px;
+    margin-bottom:1.4rem;
+    box-shadow:var(--shadow);
+  }
+
+  .hero__title{
+    font-size:clamp(2.8rem,9vw,6rem);
+    margin-bottom:1rem;
+    letter-spacing:-.02em;
+  }
+
+  .hero__title em{
+    font-style:italic;
+    color:var(--accent);
+  }
+
+  .hero__sub{
+    font-size:clamp(1.05rem,2.6vw,1.35rem);
+    color:var(--muted);
+    max-width:34ch;
+    margin:0 auto 2rem;
+  }
+
+  .hero__meta{
+    font-size:.9rem;
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:2rem;
+    left:50%;
+    transform:translateX(-50%);
+    width:26px;
+    height:42px;
+    border:2px solid var(--accent);
+    border-radius:999px;
+    z-index:1;
+  }
+  .scroll-hint::after{
+    content:"";
+    position:absolute;
+    top:8px;left:50%;
+    width:5px;height:9px;
+    background:var(--accent);
+    border-radius:99px;
+    transform:translateX(-50%);
+    animation:scroll 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll{
+    0%{opacity:0;transform:translate(-50%,0);}
+    40%{opacity:1;}
+    100%{opacity:0;transform:translate(-50%,14px);}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:clamp(4rem,10vw,7rem) 0;}
+
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 3rem;
+  }
+
+  .section-head h2{
+    font-size:clamp(1.9rem,5vw,2.9rem);
+    margin-bottom:.8rem;
+  }
+
+  .section-head p{
+    color:var(--muted);
+    font-size:clamp(1rem,2.4vw,1.1rem);
+  }
+
+  /* ---------- GREETING ---------- */
+  .greeting{
+    background:var(--bg);
+  }
+
+  .greeting__card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(1.8rem,5vw,3.5rem);
+    box-shadow:var(--shadow);
+    max-width:760px;
+    margin-inline:auto;
+    position:relative;
+  }
+
+  .greeting__quote{
+    font-family:Georgia,serif;
+    font-size:clamp(1.3rem,3.4vw,1.8rem);
+    line-height:1.5;
+    color:var(--text);
+    margin-bottom:1.4rem;
+  }
+
+  .greeting__quote::before{
+    content:"«";
+    color:var(--accent);
+    font-size:1.6em;
+    line-height:0;
+    vertical-align:-.35em;
+    margin-right:.08em;
+  }
+
+  .greeting__sign{
+    text-align:right;
+    color:var(--muted);
+    font-style:italic;
+    font-family:Georgia,serif;
+  }
+
+  /* ---------- LETTER ---------- */
+  .letter{
+    background:linear-gradient(180deg,#F6ECE1 0%,#FBF7F2 100%);
+  }
+
+  .letter__wrap{
+    max-width:720px;
+    margin-inline:auto;
+    text-align:center;
+  }
+
+  .envelope{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:clamp(1.6rem,5vw,3rem);
+    transition:transform .4s ease;
+  }
+  .envelope:hover{transform:translateY(-4px);}
+
+  .envelope__icon{
+    font-size:2.6rem;
+    margin-bottom:1rem;
+    display:block;
+  }
+
+  .envelope__hint{
+    color:var(--muted);
+    margin-bottom:1.6rem;
+    font-size:1.05rem;
+  }
+
+  .btn{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    font:inherit;
+    font-size:1.05rem;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    padding:.95rem 2rem;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(201,123,90,.35);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,123,90,.45);}
+  .btn:active{transform:translateY(0);}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+
+  .letter__content{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .6s ease, opacity .5s ease, margin .6s ease;
+    text-align:left;
+  }
+  .letter__content.is-open{
+    max-height:900px;
+    opacity:1;
+    margin-top:1.8rem;
+  }
+
+  .letter__content p{
+    margin-bottom:1rem;
+    font-size:1.05rem;
+    color:#4b3a31;
+  }
+
+  .letter__content p:last-child{margin-bottom:0;}
+
+  .letter__sign{
+    font-family:Georgia,serif;
+    font-style:italic;
+    color:var(--accent);
+    text-align:right;
+    margin-top:.5rem;
+  }
+
+  /* ---------- WISHES ---------- */
+  .wishes{background:var(--bg);}
+
+  .wishes__grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1.4rem;
+  }
+
+  .wish{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.8rem 1.5rem;
+    box-shadow:var(--shadow);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .wish:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 34px rgba(62,47,40,.12);
+  }
+
+  .wish__icon{
+    font-size:1.8rem;
+    display:inline-grid;
+    place-items:center;
+    width:52px;height:52px;
+    background:var(--bg-2);
+    border-radius:16px;
+    margin-bottom:1rem;
+  }
+
+  .wish h3{
+    font-size:1.25rem;
+    margin-bottom:.5rem;
+  }
+
+  .wish p{color:var(--muted);font-size:.98rem;}
+
+  /* ---------- FINALE ---------- */
+  .finale{
+    background:linear-gradient(180deg,#FBF7F2 0%,#F1E1D1 100%);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .finale__title{
+    font-size:clamp(2rem,6vw,3.4rem);
+    margin-bottom:1rem;
+  }
+
+  .finale__text{
+    color:var(--muted);
+    max-width:42ch;
+    margin:0 auto 2rem;
+    font-size:1.05rem;
+  }
+
+  .finale__btn{
+    font-size:1.15rem;
+    padding:1.1rem 2.6rem;
+  }
+
+  .finale__note{
+    margin-top:1.6rem;
+    font-size:.85rem;
+    color:var(--muted);
+    letter-spacing:.08em;
+  }
+
+  /* confetti */
+  #confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .hero__deco,.scroll-hint::after{animation:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .btn,.wish,.envelope{transition:none;}
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width:720px){
+    .hero{min-height:92svh;padding-top:5rem;}
+    .hero__deco--1{width:150px;height:150px;}
+    .hero__deco--2{width:120px;height:120px;}
+    .scroll-hint{display:none;}
+    .greeting__quote::before{font-size:1.3em;}
+    .wishes__grid{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:420px){
+    .btn{width:100%;}
+    .finale__btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="hero__deco hero__deco--1"></span>
+  <span class="hero__deco hero__deco--2"></span>
+  <span class="hero__deco hero__deco--3"></span>
+
+  <div class="hero__inner container">
+    <span class="hero__eyebrow">С днём мам</span>
+    <h1 class="hero__title">Для мамы <em>Марии</em></h1>
+    <p class="hero__sub">Самый тёплый человек на свете — это ты. Этот маленький сайт — только для тебя.</p>
+    <p class="hero__meta">41 — это не цифра, это 41 год тепла ☕</p>
+  </div>
+
+  <span class="scroll-hint" aria-hidden="true"></span>
+</header>
+
+<!-- GREETING -->
+<section class="greeting">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Спасибо, что ты есть</h2>
+      <p>Несколько слов, которые хочется сказать вслух.</p>
+    </div>
+
+    <div class="greeting__card reveal">
+      <p class="greeting__quote">
+        Мама, спасибо за твоё тепло, за дом, в который всегда хочется возвращаться,
+        за твоё терпение и за то, что ты умеешь слушать так, как никто другой.
+        Пусть каждый твой день будет чуть светлее и спокойнее.
+      </p>
+      <p class="greeting__sign">— с любовью, твой ребёнок</p>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Письмо для тебя</h2>
+      <p>Маленький конверт с большими словами.</p>
+    </div>
+
+    <div class="letter__wrap reveal">
+      <div class="envelope">
+        <span class="envelope__icon" aria-hidden="true">💌</span>
+        <p class="envelope__hint">Здесь спрятано письмо. Нажми, чтобы открыть.</p>
+        <button class="btn" id="openLetter" aria-expanded="false" aria-controls="letterContent">
+          Открыть письмо
+        </button>
+
+        <div class="letter__content" id="letterContent">
+          <p>Милая Мама,</p>
+          <p>
+            Я часто думаю о том, как много ты для меня сделала — и как мало я успеваю
+            сказать об этом вслух. Ты научила меня быть добрым, не сдаваться и находить
+            радость в простых вещах: в утреннем чае, в разговоре на кухне, в тишине рядом.
+          </p>
+          <p>
+            Спасибо за твои руки, которые всегда умели всё поправить, за твой голос,
+            который успокаивает даже на расстоянии, и за сердце, в котором всегда есть
+            место для меня.
+          </p>
+          <p>
+            Пусть этот год принесёт тебе больше спокойных вечеров, любимых книг,
+            прогулок и поводов улыбаться. Ты это заслужила.
+          </p>
+          <p class="letter__sign">Твой ребёнок 💛</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section class="wishes">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Мои пожелания тебе</h2>
+      <p>Простые вещи, которые важнее всего.</p>
+    </div>
+
+    <div class="wishes__grid">
+      <article class="wish reveal">
+        <span class="wish__icon" aria-hidden="true">☕</span>
+        <h3>Спокойных утр</h3>
+        <p>Чтобы день начинался не с суеты, а с чашки тёплого чая в тишине.</p>
+      </article>
+
+      <article class="wish reveal">
+        <span class="wish__icon" aria-hidden="true">🌿</span>
+        <h3>Здоровья и сил</h3>
+        <p>Береги себя так, как ты всегда берегла меня. Это самое главное.</p>
+      </article>
+
+      <article class="wish reveal">
+        <span class="wish__icon" aria-hidden="true">📖</span>
+        <h3>Времени на себя</h3>
+        <p>На любимые книги, сериалы, прогулки и всё, что приносит радость.</p>
+      </article>
+
+      <article class="wish reveal">
+        <span class="wish__icon" aria-hidden="true">💛</span>
+        <h3>Тепла и любви</h3>
+        <p>Чтобы рядом всегда были люди, которые ценят тебя так же, как я.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale">
+  <div class="container">
+    <h2 class="finale__title reveal">С днём мам, Мария</h2>
+    <p class="finale__text reveal">
+      Нажми на кнопку — и пусть на секунду станет чуть больше тепла в этом дне.
+    </p>
+    <button class="btn finale__btn reveal" id="hugButton">Обнять 💛</button>
+    <p class="finale__note reveal">Сделано с любовью и лучшими побуждениями</p>
+  </div>
+</section>
+
+<script>
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Letter toggle ---------- */
+  const letterBtn = document.getElementById('openLetter');
+  const letterContent = document.getElementById('letterContent');
+  letterBtn.addEventListener('click', () => {
+    const isOpen = letterContent.classList.toggle('is-open');
+    letterBtn.setAttribute('aria-expanded', String(isOpen));
+    letterBtn.textContent = isOpen ? 'Свернуть письмо' : 'Открыть письмо';
+    if (isOpen) {
+      setTimeout(() => {
+        letterContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 350);
+    }
+  });
+
+  /* ---------- Confetti hearts ---------- */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animating = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const heartColors = ['#C97B5A', '#E8B08C', '#D98E73', '#A85F42', '#F2C9A8'];
+
+  function spawnConfetti(x, y) {
+    const count = reduceMotion ? 12 : 70;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 4 + Math.random() * 9;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        size: 6 + Math.random() * 10,
+        color: heartColors[Math.floor(Math.random() * heartColors.length)],
+        rotation: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.2,
+        life: 1,
+        decay: 0.008 + Math.random() * 0.008,
+        shape: Math.random() > 0.5 ? 'heart' : 'circle'
+      });
+    }
+    if (!animating) {
+      animating = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function drawHeart(x, y, size, rotation, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(size / 16, size / 16);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.bezierCurveTo(0, 1, -3, -4, -7, -4);
+    ctx.bezierCurveTo(-13, -4, -13, 4, -13, 4);
+    ctx.bezierCurveTo(-13, 10, -6, 15, 0, 19);
+    ctx.bezierCurveTo(6, 15, 13, 10, 13, 4);
+    ctx.bezierCurveTo(13, 4, 13, -4, 7, -4);
+    ctx.bezierCurveTo(3, -4, 0, 1, 0, 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+      p.vy += 0.18;       // gravity
+      p.vx *= 0.995;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.vr;
+      p.life -= p.decay;
+
+      if (p.shape === 'heart') {
+        drawHeart(p.x, p.y, p.size, p.rotation, p.color, Math.max(p.life, 0));
+      } else {
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+
+    particles = particles.filter((p) => p.life > 0 && p.y < canvas.height + 60);
+
+    if (particles.length) {
+      requestAnimationFrame(tick);
+    } else {
+      animating = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  const hugBtn = document.getElementById('hugButton');
+  hugBtn.addEventListener('click', () => {
+    const rect = hugBtn.getBoundingClientRect();
+    spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  });
+</script>
+</body>
+</html>
