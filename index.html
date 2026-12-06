@@ -2,298 +2,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Задание №2 — Ответственность</title>
+<title>Интерактивная викторина</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #252525;
+    background: linear-gradient(135deg, #667eea, #764ba2);
     margin: 0;
-    line-height: 1.7;
+    padding: 20px;
+    min-height: 100vh;
 }
 
-header {
-    background: #24292f;
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
-}
-
-main {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-section {
+.container {
+    max-width: 650px;
+    margin: 30px auto;
     background: white;
-    padding: 22px;
-    margin-bottom: 20px;
-    border-radius: 12px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #0003;
 }
 
-h2 {
-    color: #0969da;
-}
-
-.example {
-    background: #eef5ff;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 8px;
-}
-
-footer {
-    background: #24292f;
-    color: white;
+h1 {
     text-align: center;
+    color: #5544aa;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 25px 0 15px;
+}
+
+.option {
+    display: block;
+    width: 100%;
     padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #eeeaff;
+    border-color: #764ba2;
+}
+
+.option.selected {
+    background: #e4ddff;
+    border-color: #764ba2;
+}
+
+.option.correct {
+    background: #c9f7d5;
+    border-color: green;
+}
+
+.option.wrong {
+    background: #ffd2d2;
+    border-color: red;
+}
+
+button.next {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 10px;
+    background: #6546c5;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button.next:hover {
+    background: #49319a;
+}
+
+#feedback {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#result {
+    display: none;
+    text-align: center;
+}
+
+#result h2 {
+    color: #6546c5;
+    font-size: 28px;
+}
+
+.progress {
+    background: #ddd;
+    height: 9px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #6546c5;
+    transition: 0.3s;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>Задание №2</h1>
-<p>Техника Few-shot и авторская правка</p>
-</header>
+<div class="container">
 
-<main>
+<div id="quiz">
 
-<section>
-<h2>1. Выбор понятия</h2>
-<p><b>Ответственность</b> — это умение выполнять свои
-обещания, отвечать за свои поступки и выполнять
-обязанности.</p>
-</section>
+<h1>🧠  Мини-викторина</h1>
+<p class="subtitle">Проверь свои знания!</p>
 
-<section>
-<h2>2. Примеры</h2>
+<p id="counter"></p>
 
-<div class="example">
-<b>Пример 1. Домашнее задание</b>
-<p>Если ученик обещал выполнить домашнее задание,
-он должен сделать его вовремя.</p>
+<div class="progress">
+    <div id="progressBar"></div>
 </div>
 
-<div class="example">
-<b>Пример 2. Домашнее животное</b>
-<p>Если у тебя есть кот, ты должен кормить его,
-поить и заботиться о нём.</p>
+<div id="question" class="question"></div>
+
+<div id="options"></div>
+
+<p id="feedback"></p>
+
+<button class="next" id="nextButton" onclick="nextQuestion()">
+    Проверить ответ
+</button>
+
 </div>
 
-<div class="example">
-<b>Пример 3. Обещание другу</b>
-<p>Если ты пообещал помочь другу, нужно постараться
-сдержать своё слово.</p>
-</div>
-</section>
-
-<section>
-<h2>3. Применение Few-shot</h2>
-<p>Для объяснения использованы три примера из жизни.
-Они показывают, как ответственность проявляется
-в школе, дома и в дружбе.</p>
-</section>
-
-<section>
-<h2>4. Рассуждение</h2>
-<p>Сначала я определил значение ответственности.
-Затем подобрал знакомые детям ситуации.
-После этого объединил примеры в одно простое объяснение.</p>
-</section>
-
-<section>
-<h2>5. Проверка ответа нейросети</h2>
-<ul>
-<li>Определение правильное.</li>
-<li>Все примеры соответствуют понятию.</li>
-<li>Примеры понятны младшим школьникам.</li>
-<li>Выдуманных фактов нет.</li>
-<li>Сложные термины отсутствуют.</li>
-</ul>
-</section>
-
-<section>
-<h2>6. Авторская правка</h2>
-<p>Я упростил объяснение, заменил сложные слова
-понятными выражениями и добавил примеры из обычной
-жизни. Благодаря этому текст стал понятнее
-для младших школьников.</p>
-</section>
-
-<section>
-<h2>7. Итоговое объяснение</h2>
-<p>Ответственность — это когда человек выполняет
-свои обещания, заботится о других и отвечает
-за свои поступки.</p>
-
-<p>Например, ответственный ученик делает уроки,
-ответственный хозяин заботится о питомце,
-а хороший друг держит своё слово.</p>
-
-<h3>Что я изменил и почему?</h3>
-<p>Я добавил простые примеры, убрал сложные слова
-и сделал объяснение более понятным и интересным
-для детей.</p>
-</section>
-
-</main>
-
-<footer>
-<p>Учебная работа | Задание №2</p>
-</footer>
-
-</body>
-</html><html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Задание №2 — Ответственность</title>
-
-<style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #252525;
-    margin: 0;
-    line-height: 1.7;
-}
-
-header {
-    background: #24292f;
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
-}
-
-main {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-section {
-    background: white;
-    padding: 22px;
-    margin-bottom: 20px;
-    border-radius: 12px;
-}
-
-h2 {
-    color: #0969da;
-}
-
-.example {
-    background: #eef5ff;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 8px;
-}
-
-footer {
-    background: #24292f;
-    color: white;
-    text-align: center;
-    padding: 15px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>Задание №2</h1>
-<p>Техника Few-shot и авторская правка</p>
-</header>
-
-<main>
-
-<section>
-<h2>1. Выбор понятия</h2>
-<p><b>Ответственность</b> — это умение выполнять свои
-обещания, отвечать за свои поступки и выполнять
-обязанности.</p>
-</section>
-
-<section>
-<h2>2. Примеры</h2>
-
-<div class="example">
-<b>Пример 1. Домашнее задание</b>
-<p>Если ученик обещал выполнить домашнее задание,
-он должен сделать его вовремя.</p>
+<div id="result">
+    <h1>🏆  Викторина завершена!</h1>
+    <h2 id="score"></h2>
+    <p id="message"></p>
+    <button class="next" onclick="restartQuiz()">
+        Пройти ещё раз
+    </button>
 </div>
 
-<div class="example">
-<b>Пример 2. Домашнее животное</b>
-<p>Если у тебя есть кот, ты должен кормить его,
-поить и заботиться о нём.</p>
 </div>
 
-<div class="example">
-<b>Пример 3. Обещание другу</b>
-<p>Если ты пообещал помочь другу, нужно постараться
-сдержать своё слово.</p>
-</div>
-</section>
+<script>
 
-<section>
-<h2>3. Применение Few-shot</h2>
-<p>Для объяснения использованы три примера из жизни.
-Они показывают, как ответственность проявляется
-в школе, дома и в дружбе.</p>
-</section>
+const questions = [
+{
+    question: "Какая планета самая большая в Солнечной системе?",
+    options: ["Земля", "Юпитер", "Марс", "Венера"],
+    answer: 1,
+    explanation: "Юпитер — самая большая планета Солнечной системы."
+},
+{
+    question: "Сколько будет 12 × 8?",
+    options: ["86", "92", "96", "108"],
+    answer: 2,
+    explanation: "12 × 8 = 96."
+},
+{
+    question: "В какой стране находится Эйфелева башня?",
+    options: ["Италия", "Германия", "Франция", "Испания"],
+    answer: 2,
+    explanation: "Эйфелева башня находится в Париже, столице Франции."
+},
+{
+    question: "Сколько сердец у осьминога?",
+    options: ["Одно", "Два", "Три", "Четыре"],
+    answer: 2,
+    explanation: "У осьминога три сердца."
+},
+{
+    question: "Какие животные являются млекопитающими?",
+    options: [
+        "Дельфин и летучая мышь",
+        "Крокодил и пингвин",
+        "Змея и черепаха",
+        "Акула и осьминог"
+    ],
+    answer: 0,
+    explanation: "Дельфин и летучая мышь относятся к млекопитающим."
+}
+];
 
-<section>
-<h2>4. Рассуждение</h2>
-<p>Сначала я определил значение ответственности.
-Затем подобрал знакомые детям ситуации.
-После этого объединил примеры в одно простое объяснение.</p>
-</section>
+let currentQuestion = 0;
+let score = 0;
+let selected = null;
+let answered = false;
 
-<section>
-<h2>5. Проверка ответа нейросети</h2>
-<ul>
-<li>Определение правильное.</li>
-<li>Все примеры соответствуют понятию.</li>
-<li>Примеры понятны младшим школьникам.</li>
-<li>Выдуманных фактов нет.</li>
-<li>Сложные термины отсутствуют.</li>
-</ul>
-</section>
+function showQuestion() {
+    answered = false;
+    selected = null;
 
-<section>
-<h2>6. Авторская правка</h2>
-<p>Я упростил объяснение, заменил сложные слова
-понятными выражениями и добавил примеры из обычной
-жизни. Благодаря этому текст стал понятнее
-для младших школьников.</p>
-</section>
+    const q = questions[currentQuestion];
 
-<section>
-<h2>7. Итоговое объяснение</h2>
-<p>Ответственность — это когда человек выполняет
-свои обещания, заботится о других и отвечает
-за свои поступки.</p>
+    document.getElementById("counter").textContent =
+        "Вопрос " + (currentQuestion + 1) +
+        " из " + questions.length;
 
-<p>Например, ответственный ученик делает уроки,
-ответственный хозяин заботится о питомце,
-а хороший друг держит своё слово.</p>
+    document.getElementById("progressBar").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+13:35
+document.getElementById("question").textContent = q.question;
 
-<h3>Что я изменил и почему?</h3>
-<p>Я добавил простые примеры, убрал сложные слова
-и сделал объяснение более понятным и интересным
-для детей.</p>
-</section>
+    document.getElementById("feedback").textContent = "";
 
-</main>
+    document.getElementById("nextButton").textContent =
+        "Проверить ответ";
 
-<footer>
-<p>Учебная работа | Задание №2</p>
-</footer>
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent =
+            String.fromCharCode(65 + index) + ") " + option;
+
+        button.onclick = () => selectAnswer(index, button);
+
+        options.appendChild(button);
+    });
+}
+
+function selectAnswer(index, button) {
+    if (answered) return;
+
+    selected = index;
+
+    document.querySelectorAll(".option").forEach(option => {
+        option.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+function nextQuestion() {
+    if (!answered) {
+        if (selected === null) {
+            document.getElementById("feedback").textContent =
+                "Сначала выбери ответ!";
+            return;
+        }
+
+        answered = true;
+
+        const q = questions[currentQuestion];
+        const buttons = document.querySelectorAll(".option");
+
+        buttons[q.answer].classList.add("correct");
+
+        if (selected === q.answer) {
+            score++;
+            document.getElementById("feedback").textContent =
+                "✅  Правильно! " + q.explanation;
+        } else {
+            buttons[selected].classList.add("wrong");
+            document.getElementById("feedback").textContent =
+                "❌  Неправильно. " + q.explanation;
+        }
+
+        document.getElementById("nextButton").textContent =
+            currentQuestion === questions.length - 1
+            ? "Посмотреть результат"
+            : "Следующий вопрос";
+
+    } else {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("score").textContent =
+        score + " из " + questions.length;
+
+    let message;
+
+    if (score === 5) {
+        message = "🏆  Отлично! Ты ответил на все вопросы!";
+    } else if (score >= 3) {
+        message = "👏  Хороший результат! Продолжай тренироваться!";
+    } else {
+        message = "📚  Попробуй ещё раз! У тебя всё получится!";
+    }
+
+    document.getElementById("message").textContent = message;
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    showQuestion();
+}
+
+showQuestion();
+
+</script>
 
 </body>
 </html>
+13:35
+
+
